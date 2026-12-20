@@ -43,13 +43,10 @@ bin/render-examples ../rexx
 
 It prints each token as `«scope|text»`, so mis-highlighting is easy to spot.
 
-## Publish on NPM
+## Publishing
 
-To publish the package, run:
-
-```shell
-bun publish
-```
+To publish a new version, change the version in `package.json` in a PR, merge the PR, and then push a matching `v*` tag (for example `v1.0.1`).
+The `Publish` workflow then tests the package and publishes it to npm.
 
 ## Local development
 
