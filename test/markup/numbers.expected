@@ -1,0 +1,7 @@
+a <span class="hljs-operator">=</span> <span class="hljs-number">42</span>
+b <span class="hljs-operator">=</span> <span class="hljs-number">3.14159</span>
+c <span class="hljs-operator">=</span> <span class="hljs-number">.5</span>
+d <span class="hljs-operator">=</span> <span class="hljs-number">12.</span>
+e <span class="hljs-operator">=</span> <span class="hljs-number">1e6</span> <span class="hljs-operator">+</span> <span class="hljs-number">6.02E-23</span> <span class="hljs-operator">+</span> <span class="hljs-number">1E+9</span>
+f <span class="hljs-operator">=</span> i<span class="hljs-operator">-</span><span class="hljs-number">1</span>
+g <span class="hljs-operator">=</span> list.1 <span class="hljs-operator">+</span> x2 <span class="hljs-operator">+</span> 3rd <span class="hljs-operator">+</span> 1..2

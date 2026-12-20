@@ -1,0 +1,39 @@
+<span class="hljs-keyword">arg</span> first, rest
+<span class="hljs-keyword">pull</span> answer .
+<span class="hljs-keyword">parse arg</span> name, age
+<span class="hljs-keyword">parse upper value</span> <span class="hljs-built_in">linein</span>() <span class="hljs-keyword">with</span> command rest
+<span class="hljs-keyword">parse lower caseless var</span> line key <span class="hljs-string">&#x27;=&#x27;</span> value
+<span class="hljs-keyword">parse value</span> <span class="hljs-built_in">date</span>(<span class="hljs-string">&#x27;S&#x27;</span>) <span class="hljs-keyword">with</span> year <span class="hljs-operator">+</span><span class="hljs-number">4</span> month <span class="hljs-operator">+</span><span class="hljs-number">2</span> day
+<span class="hljs-keyword">parse value</span> <span class="hljs-title function_ invoke__">sum</span>(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>) ,
+  <span class="hljs-keyword">with</span> total .
+<span class="hljs-keyword">parse source</span> . . file
+<span class="hljs-keyword">parse version</span> version
+<span class="hljs-keyword">parse linein</span> line
+<span class="hljs-keyword">numeric digits</span> <span class="hljs-number">20</span>
+<span class="hljs-keyword">numeric fuzz</span> <span class="hljs-number">1</span>
+<span class="hljs-keyword">numeric form scientific</span>
+<span class="hljs-keyword">numeric form value</span> setting
+<span class="hljs-keyword">options</span> <span class="hljs-string">&#x27;STRICT_ANSI&#x27;</span>
+<span class="hljs-keyword">do</span> i <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">to</span> <span class="hljs-number">10</span> <span class="hljs-keyword">by</span> <span class="hljs-number">2</span> <span class="hljs-keyword">for</span> <span class="hljs-number">3</span> <span class="hljs-keyword">while</span> x <span class="hljs-operator">&lt;</span> <span class="hljs-number">5</span>
+  <span class="hljs-keyword">if</span> i <span class="hljs-operator">=</span> <span class="hljs-number">5</span> <span class="hljs-keyword">then</span> <span class="hljs-keyword">iterate</span> i
+  <span class="hljs-keyword">if</span> i <span class="hljs-operator">&gt;</span> <span class="hljs-number">7</span> <span class="hljs-keyword">then</span> <span class="hljs-keyword">leave</span> i ; <span class="hljs-keyword">else</span> <span class="hljs-keyword">nop</span>
+<span class="hljs-keyword">end</span> i
+<span class="hljs-keyword">do</span> <span class="hljs-keyword">until</span>(done)
+  done <span class="hljs-operator">=</span> <span class="hljs-number">1</span>
+<span class="hljs-keyword">end</span>
+<span class="hljs-keyword">do</span> <span class="hljs-keyword">forever</span> ; <span class="hljs-keyword">leave</span> ; <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">select</span>
+  <span class="hljs-keyword">when</span> x <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">then</span> <span class="hljs-keyword">say</span> <span class="hljs-string">&#x27;one&#x27;</span>
+  <span class="hljs-keyword">when</span>(x <span class="hljs-operator">=</span> <span class="hljs-number">2</span>) <span class="hljs-keyword">then</span> <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">say</span> <span class="hljs-string">&#x27;two&#x27;</span>
+  <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">otherwise</span> <span class="hljs-keyword">say</span> <span class="hljs-string">&#x27;many&#x27;</span>
+<span class="hljs-keyword">end</span>
+<span class="hljs-keyword">push</span> <span class="hljs-string">&#x27;last&#x27;</span> ; <span class="hljs-keyword">queue</span> <span class="hljs-string">&#x27;first&#x27;</span>
+<span class="hljs-keyword">drop</span> x y.
+<span class="hljs-keyword">upper</span> name
+<span class="hljs-keyword">interpret</span> <span class="hljs-string">&#x27;x = 1&#x27;</span>
+<span class="hljs-keyword">trace</span> <span class="hljs-literal">?r</span>
+<span class="hljs-keyword">trace</span> <span class="hljs-literal">off</span>
+<span class="hljs-keyword">trace value</span> setting
+<span class="hljs-keyword">say</span> <span class="hljs-string">&#x27;Done&#x27;</span> ; <span class="hljs-keyword">exit</span> <span class="hljs-number">0</span>

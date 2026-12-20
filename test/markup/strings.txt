@@ -1,0 +1,10 @@
+single = 'Mary said "hello"'
+double = "It's fine"
+escaped = 'It''s fine' "She said ""hi"""
+empty = '' || ""
+quote = ''''
+hex = "0A"x || '01 02 0f'X
+binary = '1111 0000'b || "1010"B
+abuttal = 'a'name'b'
+say 'This string is never closed
+say 'This one is'

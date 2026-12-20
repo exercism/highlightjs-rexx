@@ -1,0 +1,39 @@
+arg first, rest
+pull answer .
+parse arg name, age
+parse upper value linein() with command rest
+parse lower caseless var line key '=' value
+parse value date('S') with year +4 month +2 day
+parse value sum(1, 2) ,
+  with total .
+parse source . . file
+parse version version
+parse linein line
+numeric digits 20
+numeric fuzz 1
+numeric form scientific
+numeric form value setting
+options 'STRICT_ANSI'
+do i = 1 to 10 by 2 for 3 while x < 5
+  if i = 5 then iterate i
+  if i > 7 then leave i ; else nop
+end i
+do until(done)
+  done = 1
+end
+do forever ; leave ; end
+select
+  when x = 1 then say 'one'
+  when(x = 2) then do
+    say 'two'
+  end
+  otherwise say 'many'
+end
+push 'last' ; queue 'first'
+drop x y.
+upper name
+interpret 'x = 1'
+trace ?r
+trace off
+trace value setting
+say 'Done' ; exit 0

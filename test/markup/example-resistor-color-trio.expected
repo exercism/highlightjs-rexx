@@ -1,0 +1,47 @@
+<span class="hljs-title function_">Colors</span> : <span class="hljs-keyword">procedure</span>
+<span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;BLACK BROWN RED ORANGE YELLOW GREEN BLUE VIOLET GREY WHITE&#x27;</span>
+
+<span class="hljs-title function_">ValidColors</span> : <span class="hljs-keyword">procedure</span>
+  <span class="hljs-keyword">parse upper arg</span> colors, numcolors
+  <span class="hljs-comment">/* Extract `numcolors` colors only */</span>
+  colors_ <span class="hljs-operator">=</span> <span class="hljs-built_in">SUBSTR</span>(colors,,
+                   <span class="hljs-number">1</span>,,
+                   <span class="hljs-built_in">WORDINDEX</span>(colors, numcolors) <span class="hljs-operator">+</span> ,
+                    <span class="hljs-built_in">WORDLENGTH</span>(colors, numcolors) <span class="hljs-operator">-</span> <span class="hljs-number">1</span>)
+  <span class="hljs-comment">/* Eliminate excess from input */</span>
+  colors <span class="hljs-operator">=</span> colors_
+  <span class="hljs-comment">/* Validate each color against reference */</span>
+  <span class="hljs-keyword">do</span> <span class="hljs-keyword">while</span> colors_ <span class="hljs-operator">\=</span> <span class="hljs-string">&#x27;&#x27;</span>
+    <span class="hljs-keyword">parse var</span> colors_ color colors_
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">WORDPOS</span>(color, <span class="hljs-title function_ invoke__">Colors</span>()) <span class="hljs-operator">&lt;</span> <span class="hljs-number">1</span> <span class="hljs-keyword">then</span> ; <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;&#x27;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">return</span> colors
+
+<span class="hljs-title function_">ColorCode</span> : <span class="hljs-keyword">procedure</span>
+  <span class="hljs-comment">/* Extract and validate colors, compute their numeric value */</span>
+  <span class="hljs-keyword">if</span> <span class="hljs-built_in">ARG</span>() <span class="hljs-operator">&lt;</span> <span class="hljs-number">1</span> <span class="hljs-operator">|</span> <span class="hljs-built_in">ARG</span>(<span class="hljs-number">1</span>) <span class="hljs-operator">==</span> <span class="hljs-string">&#x27;&#x27;</span> <span class="hljs-keyword">then</span> ; <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;&#x27;</span>
+  colors <span class="hljs-operator">=</span> <span class="hljs-title function_ invoke__">ValidColors</span>(<span class="hljs-built_in">ARG</span>(<span class="hljs-number">1</span>), <span class="hljs-number">3</span>) ; <span class="hljs-keyword">if</span> colors <span class="hljs-operator">==</span> <span class="hljs-string">&#x27;&#x27;</span> <span class="hljs-keyword">then</span> ; <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;&#x27;</span>
+  <span class="hljs-keyword">parse var</span> colors tcolor ucolor zcolor .
+  tval <span class="hljs-operator">=</span> (<span class="hljs-built_in">WORDPOS</span>(tcolor, <span class="hljs-title function_ invoke__">Colors</span>()) <span class="hljs-operator">-</span> <span class="hljs-number">1</span>)
+  uval <span class="hljs-operator">=</span> (<span class="hljs-built_in">WORDPOS</span>(ucolor, <span class="hljs-title function_ invoke__">Colors</span>()) <span class="hljs-operator">-</span> <span class="hljs-number">1</span>)
+  zval <span class="hljs-operator">=</span> (<span class="hljs-built_in">WORDPOS</span>(zcolor, <span class="hljs-title function_ invoke__">Colors</span>()) <span class="hljs-operator">-</span> <span class="hljs-number">1</span>)
+  <span class="hljs-comment">/* Compute resistance value in ohms */</span>
+  zeroes <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;&#x27;</span> ; <span class="hljs-keyword">if</span> zval <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span> <span class="hljs-keyword">then</span> ; zeroes <span class="hljs-operator">=</span> <span class="hljs-built_in">COPIES</span>(<span class="hljs-string">&#x27;0&#x27;</span>, zval)
+  ohms <span class="hljs-operator">=</span> (<span class="hljs-number">10</span> <span class="hljs-operator">*</span> tval <span class="hljs-operator">+</span> uval) <span class="hljs-operator">||</span> zeroes
+  <span class="hljs-comment">/* Report resistance value in appropriate units */</span>
+  <span class="hljs-keyword">if</span> ohms <span class="hljs-operator">/</span> <span class="hljs-number">1000000000</span> <span class="hljs-operator">&gt;=</span> <span class="hljs-number">1.0</span> <span class="hljs-keyword">then</span> <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">if</span> ohms <span class="hljs-operator">//</span> <span class="hljs-number">1000000000</span> <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+      <span class="hljs-keyword">return</span> (ohms <span class="hljs-operator">%</span> <span class="hljs-number">1000000000</span>) <span class="hljs-operator">||</span> (ohms <span class="hljs-operator">//</span> <span class="hljs-number">1000000000</span> <span class="hljs-operator">%</span> <span class="hljs-number">1000000</span>) <span class="hljs-string">&#x27;megaohms&#x27;</span>
+    <span class="hljs-keyword">return</span> (ohms <span class="hljs-operator">%</span> <span class="hljs-number">1000000000</span>) <span class="hljs-string">&#x27;gigaohms&#x27;</span>
+  <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">if</span> ohms <span class="hljs-operator">/</span> <span class="hljs-number">1000000</span> <span class="hljs-operator">&gt;=</span> <span class="hljs-number">1.0</span> <span class="hljs-keyword">then</span> <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">if</span> ohms <span class="hljs-operator">//</span> <span class="hljs-number">1000000</span> <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+      <span class="hljs-keyword">return</span> (ohms <span class="hljs-operator">%</span> <span class="hljs-number">1000000</span>) <span class="hljs-operator">||</span> (ohms <span class="hljs-operator">//</span> <span class="hljs-number">1000000</span> <span class="hljs-operator">%</span> <span class="hljs-number">1000</span>) <span class="hljs-string">&#x27;kiloohms&#x27;</span>
+    <span class="hljs-keyword">return</span> (ohms <span class="hljs-operator">%</span> <span class="hljs-number">1000000</span>) <span class="hljs-string">&#x27;megaohms&#x27;</span>
+  <span class="hljs-keyword">end</span>
+  <span class="hljs-keyword">if</span> ohms <span class="hljs-operator">/</span> <span class="hljs-number">1000</span> <span class="hljs-operator">&gt;=</span> <span class="hljs-number">1.0</span> <span class="hljs-keyword">then</span> <span class="hljs-keyword">do</span>
+    <span class="hljs-keyword">if</span> ohms <span class="hljs-operator">//</span> <span class="hljs-number">1000</span> <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span> <span class="hljs-keyword">then</span>
+      <span class="hljs-keyword">return</span> (ohms <span class="hljs-operator">%</span> <span class="hljs-number">1000</span>) <span class="hljs-operator">||</span> (ohms <span class="hljs-operator">//</span> <span class="hljs-number">1000</span> <span class="hljs-operator">%</span> <span class="hljs-number">1</span>) <span class="hljs-string">&#x27;ohms&#x27;</span>
+    <span class="hljs-keyword">return</span> (ohms <span class="hljs-operator">%</span> <span class="hljs-number">1000</span>) <span class="hljs-string">&#x27;kiloohms&#x27;</span>
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">return</span> ohms <span class="hljs-string">&#x27;ohms&#x27;</span>

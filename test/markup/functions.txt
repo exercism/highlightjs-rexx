@@ -1,0 +1,15 @@
+say Greet('World') LENGTH('four') arg(1)
+call Greet 'World'
+call lineout 'out.txt', 'text'
+signal Finish
+arg(1)
+name (x)
+if \datatype(n, 'W') then return(left(n, 1))
+if(valid(n)) then exit(1)
+
+Greet : procedure expose count log. (names)
+  parse arg name
+return 'Hello,' name || '!'
+
+Finish:
+exit rc

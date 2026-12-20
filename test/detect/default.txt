@@ -1,0 +1,17 @@
+/* Counts the words in a sentence */
+parse arg sentence
+if sentence == '' then do
+  say 'Please give me a sentence'
+  exit 1
+end
+say 'Words:' CountWords(sentence)
+exit 0
+
+CountWords : procedure
+  parse arg text
+  count = 0
+  do while text \= ''
+    parse var text word text
+    count += 1
+  end
+return count

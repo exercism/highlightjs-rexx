@@ -1,0 +1,7 @@
+a = b + c - d * e / f % g // h ** 2
+a += 1 ; a -= 1 ; a *= 2 ; a /= 2 ; a %= 2 ; a //= 2
+s ||= 'x' ; p |= q ; p &= q ; p &&= q
+p = a == b | a \== b & a \= b && \c
+p = a < b | a > b | a <= b | a >= b | a <> b | a >< b
+p = a << b | a >> b | a <<= b | a >>= b | a \>> b | a \< b
+p = a ^= b | a ~== b | a ¬= b

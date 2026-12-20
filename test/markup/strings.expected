@@ -1,0 +1,10 @@
+single <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;Mary said &quot;hello&quot;&#x27;</span>
+double <span class="hljs-operator">=</span> <span class="hljs-string">&quot;It&#x27;s fine&quot;</span>
+escaped <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;It<span class="hljs-char escape_">&#x27;&#x27;</span>s fine&#x27;</span> <span class="hljs-string">&quot;She said <span class="hljs-char escape_">&quot;&quot;</span>hi<span class="hljs-char escape_">&quot;&quot;</span>&quot;</span>
+empty <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;&#x27;</span> <span class="hljs-operator">||</span> <span class="hljs-string">&quot;&quot;</span>
+quote <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;<span class="hljs-char escape_">&#x27;&#x27;</span>&#x27;</span>
+hex <span class="hljs-operator">=</span> <span class="hljs-string">&quot;0A&quot;x</span> <span class="hljs-operator">||</span> <span class="hljs-string">&#x27;01 02 0f&#x27;X</span>
+binary <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;1111 0000&#x27;b</span> <span class="hljs-operator">||</span> <span class="hljs-string">&quot;1010&quot;B</span>
+abuttal <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;a&#x27;</span>name<span class="hljs-string">&#x27;b&#x27;</span>
+<span class="hljs-keyword">say</span> <span class="hljs-string">&#x27;This string is never closed</span>
+<span class="hljs-keyword">say</span> <span class="hljs-string">&#x27;This one is&#x27;</span>

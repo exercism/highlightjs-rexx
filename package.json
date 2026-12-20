@@ -1,0 +1,40 @@
+{
+  "name": "@exercism/highlightjs-rexx",
+  "version": "1.0.0",
+  "description": "Rexx language support for Highlight.js",
+  "author": {
+    "name": "Exercism"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exercism/highlightjs-rexx.git"
+  },
+  "keywords": [
+    "highlight.js",
+    "highlightjs",
+    "rexx",
+    "regina"
+  ],
+  "scripts": {
+    "prepare": "bun build --minify src/rexx.ts --outdir src",
+    "test": "bun test",
+    "dev": "vite"
+  },
+  "type": "module",
+  "module": "src/rexx.ts",
+  "main": "src/rexx.js",
+  "types": "src/rexx.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/highlight.js": "^10.1.0",
+    "highlight.js": "^11.10.0",
+    "vite": "^5.4.11"
+  },
+  "peerDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

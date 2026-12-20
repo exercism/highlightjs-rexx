@@ -1,0 +1,10 @@
+/* Rexx has no reserved words, so any of these can be a variable */
+end = 5
+say = end + 1
+to += value
+with ||= input output
+parse arg with, to, by
+say digits error name
+x.end = is_end end.1 do! if?
+if value == 1 then say with
+return to

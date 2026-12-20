@@ -1,0 +1,13 @@
+<span class="hljs-title function_">Abbreviate</span>: <span class="hljs-keyword">procedure</span>
+  <span class="hljs-keyword">if</span> <span class="hljs-built_in">ARG</span>() <span class="hljs-operator">\=</span> <span class="hljs-number">1</span> <span class="hljs-operator">|</span> <span class="hljs-built_in">ARG</span>(<span class="hljs-number">1</span>) <span class="hljs-operator">==</span> <span class="hljs-string">&#x27;&#x27;</span> <span class="hljs-keyword">then</span> ; <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;&#x27;</span>
+  <span class="hljs-comment">/* Convert hyphen to space, so as to act as word separator */</span>
+  phrase <span class="hljs-operator">=</span> <span class="hljs-built_in">CHANGESTR</span>(<span class="hljs-string">&#x27;-&#x27;</span>, <span class="hljs-built_in">ARG</span>(<span class="hljs-number">1</span>), <span class="hljs-string">&#x27; &#x27;</span>)
+  <span class="hljs-comment">/* Remove punctuation, but retain (and normalize) spaces */</span>
+  phrase <span class="hljs-operator">=</span> <span class="hljs-built_in">SPACE</span>(<span class="hljs-built_in">CHANGESTR</span>(<span class="hljs-string">&#x27;;&#x27;</span>,,
+                           <span class="hljs-built_in">TRANSLATE</span>(phrase,, <span class="hljs-string">&#x27;~`!@#$%^&amp;*()_+=&lt;,&gt;.?/:;&quot;<span class="hljs-char escape_">&#x27;&#x27;</span>&#x27;</span>,,
+                                     <span class="hljs-string">&#x27;;&#x27;</span>),,
+                           <span class="hljs-string">&#x27;&#x27;</span>))
+  abbreviation <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;&#x27;</span> ; <span class="hljs-keyword">do</span> <span class="hljs-keyword">while</span> phrase <span class="hljs-operator">\=</span> <span class="hljs-string">&#x27;&#x27;</span>
+    <span class="hljs-keyword">parse upper var</span> phrase word phrase ; abbreviation <span class="hljs-operator">||=</span> <span class="hljs-built_in">LEFT</span>(word, <span class="hljs-number">1</span>)
+  <span class="hljs-keyword">end</span>
+<span class="hljs-keyword">return</span> abbreviation

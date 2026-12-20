@@ -1,0 +1,16 @@
+'ls -l'
+address system
+address value environment
+address system 'sort' with input stem in. output append stream 'out.txt' error normal
+say address()
+signal on syntax name Broken
+signal on novalue
+signal off error
+signal value 'LABEL' || n
+call on halt name Stop
+call off notready
+
+Broken:
+  say 'Error' rc 'on line' sigl':' errortext(rc)
+  say .line .file result
+exit 1

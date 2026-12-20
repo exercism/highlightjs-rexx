@@ -1,0 +1,15 @@
+<span class="hljs-keyword">say</span> <span class="hljs-title function_ invoke__">Greet</span>(<span class="hljs-string">&#x27;World&#x27;</span>) <span class="hljs-built_in">LENGTH</span>(<span class="hljs-string">&#x27;four&#x27;</span>) <span class="hljs-built_in">arg</span>(<span class="hljs-number">1</span>)
+<span class="hljs-keyword">call</span> <span class="hljs-title function_ invoke__">Greet</span> <span class="hljs-string">&#x27;World&#x27;</span>
+<span class="hljs-keyword">call</span> <span class="hljs-built_in">lineout</span> <span class="hljs-string">&#x27;out.txt&#x27;</span>, <span class="hljs-string">&#x27;text&#x27;</span>
+<span class="hljs-keyword">signal</span> <span class="hljs-title function_ invoke__">Finish</span>
+<span class="hljs-built_in">arg</span>(<span class="hljs-number">1</span>)
+name (x)
+<span class="hljs-keyword">if</span> <span class="hljs-operator">\</span><span class="hljs-built_in">datatype</span>(n, <span class="hljs-string">&#x27;W&#x27;</span>) <span class="hljs-keyword">then</span> <span class="hljs-keyword">return</span>(<span class="hljs-built_in">left</span>(n, <span class="hljs-number">1</span>))
+<span class="hljs-keyword">if</span>(<span class="hljs-title function_ invoke__">valid</span>(n)) <span class="hljs-keyword">then</span> <span class="hljs-keyword">exit</span>(<span class="hljs-number">1</span>)
+
+<span class="hljs-title function_">Greet</span> : <span class="hljs-keyword">procedure expose</span> count log. (names)
+  <span class="hljs-keyword">parse arg</span> name
+<span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Hello,&#x27;</span> name <span class="hljs-operator">||</span> <span class="hljs-string">&#x27;!&#x27;</span>
+
+<span class="hljs-title function_">Finish</span>:
+<span class="hljs-keyword">exit</span> <span class="hljs-variable language_">rc</span>

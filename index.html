@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rexx playground</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  </head>
+  <body>
+    <pre><code class="language-rexx">'ls -l'
+address system
+address value environment
+address system 'sort' with input stem in. output append stream 'out.txt' error normal
+say address()
+signal on syntax name Broken
+signal on novalue
+signal off error
+signal value 'LABEL' || n
+call on halt name Stop
+call off notready
+
+Broken:
+  say 'Error' rc 'on line' sigl':' errortext(rc)
+  say .line .file result
+exit 1
+
+#!/usr/bin/env rexx
+/* A comment
+   over two lines */
+/* An outer comment /* with a nested one */ still a comment */
+say 'hello' -- A comment after code
+say 'a -- b /* c */'
+total = price*/* the number of items */count
+call report first, /* this line continues */
+  second, -- and so does this one
+  third
+
+say Greet('World') LENGTH('four') arg(1)
+call Greet 'World'
+call lineout 'out.txt', 'text'
+signal Finish
+arg(1)
+name (x)
+if \datatype(n, 'W') then return(left(n, 1))
+if(valid(n)) then exit(1)
+
+Greet : procedure expose count log. (names)
+  parse arg name
+return 'Hello,' name || '!'
+
+Finish:
+exit rc
+
+arg first, rest
+pull answer .
+parse arg name, age
+parse upper value linein() with command rest
+parse lower caseless var line key '=' value
+parse value date('S') with year +4 month +2 day
+parse value sum(1, 2) ,
+  with total .
+parse source . . file
+parse version version
+parse linein line
+numeric digits 20
+numeric fuzz 1
+numeric form scientific
+numeric form value setting
+options 'STRICT_ANSI'
+do i = 1 to 10 by 2 for 3 while x &lt; 5
+  if i = 5 then iterate i
+  if i &gt; 7 then leave i ; else nop
+end i
+do until(done)
+  done = 1
+end
+do forever ; leave ; end
+select
+  when x = 1 then say 'one'
+  when(x = 2) then do
+    say 'two'
+  end
+  otherwise say 'many'
+end
+push 'last' ; queue 'first'
+drop x y.
+upper name
+interpret 'x = 1'
+trace ?r
+trace off
+trace value setting
+say 'Done' ; exit 0
+
+/* Rexx has no reserved words, so any of these can be a variable */
+end = 5
+say = end + 1
+to += value
+with ||= input output
+parse arg with, to, by
+say digits error name
+x.end = is_end end.1 do! if?
+if value == 1 then say with
+return to
+
+a = 42
+b = 3.14159
+c = .5
+d = 12.
+e = 1e6 + 6.02E-23 + 1E+9
+f = i-1
+g = list.1 + x2 + 3rd + 1..2
+
+a = b + c - d * e / f % g // h ** 2
+a += 1 ; a -= 1 ; a *= 2 ; a /= 2 ; a %= 2 ; a //= 2
+s ||= 'x' ; p |= q ; p &amp;= q ; p &amp;&amp;= q
+p = a == b | a \== b &amp; a \= b &amp;&amp; \c
+p = a &lt; b | a &gt; b | a &lt;= b | a &gt;= b | a &lt;&gt; b | a &gt;&lt; b
+p = a &lt;&lt; b | a &gt;&gt; b | a &lt;&lt;= b | a &gt;&gt;= b | a \&gt;&gt; b | a \&lt; b
+p = a ^= b | a ~== b | a ¬= b
+
+single = 'Mary said "hello"'
+double = "It's fine"
+escaped = 'It''s fine' "She said ""hi"""
+empty = '' || ""
+quote = ''''
+hex = "0A"x || '01 02 0f'X
+binary = '1111 0000'b || "1010"B
+abuttal = 'a'name'b'
+say 'This string is never closed
+say 'This one is'
+
+</code></pre>
+    <script type="module">
+      import hljsDefineRexx from "./src/rexx.ts";
+      hljs.registerLanguage("rexx", hljsDefineRexx);
+      hljs.highlightAll();
+    </script>
+  </body>
+</html>

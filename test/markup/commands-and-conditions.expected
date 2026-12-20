@@ -1,0 +1,16 @@
+<span class="hljs-string">&#x27;ls -l&#x27;</span>
+<span class="hljs-keyword">address</span> system
+<span class="hljs-keyword">address value</span> environment
+<span class="hljs-keyword">address</span> system <span class="hljs-string">&#x27;sort&#x27;</span> <span class="hljs-keyword">with</span> <span class="hljs-keyword">input</span> <span class="hljs-keyword">stem</span> in. <span class="hljs-keyword">output</span> <span class="hljs-keyword">append</span> <span class="hljs-keyword">stream</span> <span class="hljs-string">&#x27;out.txt&#x27;</span> <span class="hljs-keyword">error</span> <span class="hljs-keyword">normal</span>
+<span class="hljs-keyword">say</span> <span class="hljs-built_in">address</span>()
+<span class="hljs-keyword">signal</span> <span class="hljs-keyword">on</span> <span class="hljs-literal">syntax</span> <span class="hljs-keyword">name</span> <span class="hljs-title function_ invoke__">Broken</span>
+<span class="hljs-keyword">signal</span> <span class="hljs-keyword">on</span> <span class="hljs-literal">novalue</span>
+<span class="hljs-keyword">signal</span> <span class="hljs-keyword">off</span> <span class="hljs-literal">error</span>
+<span class="hljs-keyword">signal value</span> <span class="hljs-string">&#x27;LABEL&#x27;</span> <span class="hljs-operator">||</span> n
+<span class="hljs-keyword">call</span> <span class="hljs-keyword">on</span> <span class="hljs-literal">halt</span> <span class="hljs-keyword">name</span> <span class="hljs-title function_ invoke__">Stop</span>
+<span class="hljs-keyword">call</span> <span class="hljs-keyword">off</span> <span class="hljs-literal">notready</span>
+
+<span class="hljs-title function_">Broken</span>:
+  <span class="hljs-keyword">say</span> <span class="hljs-string">&#x27;Error&#x27;</span> <span class="hljs-variable language_">rc</span> <span class="hljs-string">&#x27;on line&#x27;</span> <span class="hljs-variable language_">sigl</span><span class="hljs-string">&#x27;:&#x27;</span> <span class="hljs-built_in">errortext</span>(<span class="hljs-variable language_">rc</span>)
+  <span class="hljs-keyword">say</span> <span class="hljs-variable language_">.line</span> <span class="hljs-variable language_">.file</span> <span class="hljs-variable language_">result</span>
+<span class="hljs-keyword">exit</span> <span class="hljs-number">1</span>

@@ -1,0 +1,10 @@
+#!/usr/bin/env rexx
+/* A comment
+   over two lines */
+/* An outer comment /* with a nested one */ still a comment */
+say 'hello' -- A comment after code
+say 'a -- b /* c */'
+total = price*/* the number of items */count
+call report first, /* this line continues */
+  second, -- and so does this one
+  third

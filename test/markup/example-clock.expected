@@ -1,0 +1,15 @@
+<span class="hljs-title function_">Create</span> : <span class="hljs-keyword">procedure</span>
+  <span class="hljs-keyword">parse arg</span> hours, minutes
+<span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">Add</span>(minutes, (hours <span class="hljs-operator">*</span> <span class="hljs-number">60</span>))
+
+<span class="hljs-title function_">GetTime</span> : <span class="hljs-keyword">procedure</span>
+  <span class="hljs-keyword">parse arg</span> clock
+<span class="hljs-keyword">return</span> <span class="hljs-built_in">RIGHT</span>(clock <span class="hljs-operator">%</span> <span class="hljs-number">60</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;0&#x27;</span>) <span class="hljs-operator">||</span> <span class="hljs-string">&#x27;:&#x27;</span> <span class="hljs-operator">||</span> <span class="hljs-built_in">RIGHT</span>(clock <span class="hljs-operator">//</span> <span class="hljs-number">60</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;0&#x27;</span>)
+
+<span class="hljs-title function_">Add</span> : <span class="hljs-keyword">procedure</span>
+  <span class="hljs-keyword">parse arg</span> minutes, clock
+<span class="hljs-keyword">return</span> ((((clock <span class="hljs-operator">+</span> minutes) <span class="hljs-operator">//</span> <span class="hljs-number">1440</span>) <span class="hljs-operator">+</span> <span class="hljs-number">1440</span>) <span class="hljs-operator">//</span> <span class="hljs-number">1440</span>)
+
+<span class="hljs-title function_">Subtract</span> : <span class="hljs-keyword">procedure</span>
+  <span class="hljs-keyword">parse arg</span> minutes, clock
+<span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">Add</span>(<span class="hljs-operator">-</span>minutes, clock)

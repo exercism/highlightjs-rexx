@@ -1,0 +1,10 @@
+<span class="hljs-meta">#!/usr/bin/env rexx</span>
+<span class="hljs-comment">/* A comment
+   over two lines */</span>
+<span class="hljs-comment">/* An outer comment <span class="hljs-comment">/* with a nested one */</span> still a comment */</span>
+<span class="hljs-keyword">say</span> <span class="hljs-string">&#x27;hello&#x27;</span> <span class="hljs-comment">-- A comment after code</span>
+<span class="hljs-keyword">say</span> <span class="hljs-string">&#x27;a -- b /* c */&#x27;</span>
+total <span class="hljs-operator">=</span> price<span class="hljs-operator">*</span><span class="hljs-comment">/* the number of items */</span>count
+<span class="hljs-keyword">call</span> <span class="hljs-title function_ invoke__">report</span> first, <span class="hljs-comment">/* this line continues */</span>
+  second, <span class="hljs-comment">-- and so does this one</span>
+  third
